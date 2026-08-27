@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Cookie Policy",
+  description: "How Health Partners uses cookies and similar technologies on this website.",
+  alternates: { canonical: "/cookie-policy" },
+};
+
 export default function CookiePolicy() {
   return (
     <div className="container mx-auto px-4 py-24 max-w-4xl">

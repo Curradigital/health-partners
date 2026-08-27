@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { contactInfo } from '@/content/site';
 
 export function WhatsAppButton() {
   return (
@@ -7,13 +8,13 @@ export function WhatsAppButton() {
       <span className="opacity-0 translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 bg-white text-slate-900 px-4 py-2 rounded-xl shadow-xl text-sm font-semibold border border-slate-100 pointer-events-none whitespace-nowrap">
         Chat with us
       </span>
-      
+
       {/* Button */}
-      <Link 
-        href="https://wa.me/+26776187227" 
-        target="_blank" 
+      <Link
+        href={contactInfo.whatsappUrl}
+        target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center justify-center w-16 h-16 bg-[#25D366] text-white rounded-full shadow-2xl shadow-[#25D366]/40 hover:scale-110 transition-transform duration-300"
+        className="flex items-center justify-center w-16 h-16 bg-[#25D366] text-white rounded-full shadow-2xl shadow-[#25D366]/40 hover:scale-110 transition-transform duration-300 cursor-pointer"
       >
         <svg 
           xmlns="http://www.w3.org/2000/svg" 
