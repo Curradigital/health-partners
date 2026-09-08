@@ -8,20 +8,26 @@ export type ServiceCategory = {
   imageAlt: string;
 };
 
-// Verbatim from "Health Partners Profile Updated.pdf" — do not invent items.
+// Sourced from "Health Partners Profile Updated.pdf" and the "Health Partners & MPR Group
+// Joint Venture" scope of services. Client-specific detail (mine names, named partners) is
+// deliberately left out — only Health Partners' standing capabilities are listed here.
 export const serviceCategories: ServiceCategory[] = [
   {
     slug: "ohs",
     title: "Occupational Health & Safety (OHS)",
     shortTitle: "Occupational Health & Safety",
     description:
-      "Customized workplace health screening and risk management aligned to Botswana's occupational safety standards.",
+      "Customized workplace health screening, medical examinations and risk management aligned to Botswana's occupational safety standards.",
     items: [
-      "Customized workplace health screening and medical examinations",
+      "Pre-employment, pre-placement and periodic medical examinations",
+      "Exit, transfer and return-to-work examinations",
+      "Fitness-for-duty examinations and assessments after prolonged absence",
+      "Baseline health assessments — hearing, respiratory and visual status, and medical fitness",
+      "Periodic medical surveillance aligned to legislation, occupational exposure and risk",
       "Occupational risk assessments",
       "Hazard identification and prevention",
     ],
-    image: "/services/ohs.jpg",
+    image: "/services/ohs.webp",
     imageAlt: "A clinician completing medical examination paperwork with body-scan diagnostics on screen",
   },
   {
@@ -29,20 +35,16 @@ export const serviceCategories: ServiceCategory[] = [
     title: "On-Site Clinical Services & Primary Care",
     shortTitle: "On-Site Clinical Services",
     description:
-      "Full clinical services delivered directly at your facility, from minor ailments to maternal and child health.",
+      "Full clinical services delivered directly at your facility, from acute care and chronic disease management to maternal and child health.",
     items: [
-      "Minor ailment consultation and treatment",
-      "Workplace medical assessments",
-      "Maternal and child health support",
-      "Routine health monitoring",
-      "Workplace medical examinations",
-      "Wound dressing",
-      "Antenatal Clinic",
-      "Child welfare clinic",
-      "Vaccinations/Immunizations",
-      "Monitoring of Non-Communicable Diseases (BP, diabetic, etc.)",
+      "Acute care for minor illnesses and injuries, respiratory, gastrointestinal, musculoskeletal and skin conditions, and minor infections",
+      "Chronic disease management — hypertension, diabetes, dyslipidaemia, asthma and chronic respiratory conditions, with referral to the employee's usual health facility",
+      "Preventive care — blood-pressure and diabetes screening, health-risk assessments, lifestyle counselling and vaccination programmes",
+      "Maternal and child health support, antenatal and child welfare clinics",
+      "Wound dressing and routine health monitoring",
+      "Monitoring of non-communicable diseases (BP, diabetes and others)",
     ],
-    image: "/services/primary-care.jpg",
+    image: "/services/primary-care.webp",
     imageAlt: "A nurse checking a worker's blood pressure in an on-site clinic while a doctor consults with another employee",
   },
   {
@@ -55,28 +57,28 @@ export const serviceCategories: ServiceCategory[] = [
       "Health education and promotion, disease prevention programs",
       "Employee wellness campaigns",
       "Mental health and lifestyle management initiatives",
-      "Managing drug addicts and alcoholics",
+      "Alcohol and substance-use support",
     ],
-    image: "/services/public-health.jpg",
+    image: "/services/public-health.webp",
     imageAlt: "A health educator presenting a wellness and prevention session to employees in a boardroom",
   },
   {
     slug: "wellness",
-    title: "Workplace Wellness Programs",
+    title: "Workplace Wellness & Health Promotion",
     shortTitle: "Workplace Wellness",
     description:
-      "Practical training programs that protect employee wellbeing and reduce workplace injury.",
+      "Structured health-promotion programmes that protect employee wellbeing and reduce workplace injury.",
     items: [
-      "First Aid Training",
-      "Stress Management",
-      "Depression Awareness",
-      "Behavioral Health Support",
-      "Alcohol and Drug Abuse Education",
-      "Ergonomics Training",
-      "Back Injury Prevention",
-      "Repetitive Motion Injury Prevention",
+      "First aid training, ergonomics, and back and repetitive-motion injury prevention",
+      "Stress management, mental health and depression awareness",
+      "Healthy nutrition and physical activity",
+      "Smoking cessation, and alcohol and substance-use awareness",
+      "Sleep and fatigue management, and heat-health management",
+      "HIV, TB and other communicable-disease awareness",
+      "Occupational hygiene awareness",
+      "Delivered through toolbox talks, campaigns and on-site sessions",
     ],
-    image: "/services/wellness.jpg",
+    image: "/services/wellness.webp",
     imageAlt: "An office worker stretching at her desk during the workday",
   },
   {
@@ -94,7 +96,23 @@ export const serviceCategories: ServiceCategory[] = [
       "Women's Health Issues",
       "Stress Management Training",
     ],
-    image: "/services/education.jpg",
+    image: "/services/education.webp",
     imageAlt: "Two people holding hands across a table in a supportive counselling session",
+  },
+  {
+    slug: "drug-alcohol",
+    title: "Drug & Alcohol Testing Programme",
+    shortTitle: "Drug & Alcohol Testing",
+    description:
+      "A structured workplace drug and alcohol programme, run where required by your policies and applicable law.",
+    items: [
+      "Pre-employment testing",
+      "Random testing",
+      "For-cause and post-incident testing",
+      "Return-to-work and follow-up testing",
+      "Result management and referral for support",
+    ],
+    image: "/services/ohs.webp",
+    imageAlt: "A clinician preparing a sample collection kit for workplace testing",
   },
 ];

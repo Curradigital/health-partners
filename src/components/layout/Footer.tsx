@@ -10,17 +10,17 @@ export function Footer() {
       <div className="container mx-auto max-w-7xl px-6">
         <div className="mb-12 grid grid-cols-1 gap-12 md:grid-cols-4">
           <div className="col-span-1 md:col-span-1">
-            <Link href="/" className="flex cursor-pointer items-center">
-              <Image src="/hp-logo-icon.png" alt={siteConfig.legalName} width={112} height={112} className="h-28 w-auto object-contain drop-shadow-lg" />
+            <Link prefetch={false} href="/" className="flex cursor-pointer items-center">
+              <Image src="/hp-logo-icon.webp" alt={siteConfig.legalName} width={112} height={112} className="h-28 w-auto object-contain drop-shadow-lg" />
             </Link>
           </div>
 
           <div>
-            <h4 className="mb-6 text-sm font-semibold uppercase tracking-wider text-white">Services</h4>
+            <h2 className="mb-6 text-sm font-semibold uppercase tracking-wider text-white">Services</h2>
             <ul className="space-y-3 text-sm">
               {footerServiceLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="cursor-pointer transition-colors hover:text-primary">
+                  <Link prefetch={false} href={link.href} className="cursor-pointer transition-colors hover:text-primary">
                     {link.label}
                   </Link>
                 </li>
@@ -29,11 +29,11 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="mb-6 text-sm font-semibold uppercase tracking-wider text-white">Company</h4>
+            <h2 className="mb-6 text-sm font-semibold uppercase tracking-wider text-white">Company</h2>
             <ul className="space-y-3 text-sm">
               {footerCompanyLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="cursor-pointer transition-colors hover:text-primary">
+                  <Link prefetch={false} href={link.href} className="cursor-pointer transition-colors hover:text-primary">
                     {link.label}
                   </Link>
                 </li>
@@ -42,16 +42,16 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="mb-6 text-sm font-semibold uppercase tracking-wider text-white">Contact</h4>
+            <h2 className="mb-6 text-sm font-semibold uppercase tracking-wider text-white">Contact</h2>
             <ul className="space-y-3 text-sm">
               <li className="flex items-start space-x-3">
-                <Phone className="h-5 w-5 shrink-0 text-slate-500" />
+                <Phone className="h-5 w-5 shrink-0 text-slate-400" />
                 <a href={`tel:${contactInfo.phonePrimary.replace(/\s+/g, "")}`} className="cursor-pointer transition-colors hover:text-primary">
                   {contactInfo.phoneDisplay}
                 </a>
               </li>
               <li className="flex items-start space-x-3">
-                <Mail className="h-5 w-5 shrink-0 text-slate-500" />
+                <Mail className="h-5 w-5 shrink-0 text-slate-400" />
                 <a href={`mailto:${contactInfo.email}`} className="cursor-pointer transition-colors hover:text-primary">
                   {contactInfo.email}
                 </a>
@@ -63,14 +63,14 @@ export function Footer() {
         <div className="flex flex-col items-center justify-center gap-6 border-t border-slate-800 pt-8">
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm">
             {legalLinks.map((link) => (
-              <Link key={link.href} href={link.href} className="cursor-pointer transition-colors hover:text-white">
+              <Link prefetch={false} key={link.href} href={link.href} className="cursor-pointer transition-colors hover:text-white">
                 {link.label}
               </Link>
             ))}
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-slate-800 pt-8 text-xs text-slate-500 md:flex-row md:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-slate-800 pt-8 text-xs text-slate-400 md:flex-row md:items-center">
           <div className="max-w-2xl">
             <p className="mb-2">
               <strong>Medical Disclaimer:</strong> Health Partners facilitates proactive healthcare and workplace wellness coordination. We advise all patients to consult qualified medical professionals for acute emergency diagnosis and treatment.

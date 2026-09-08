@@ -1,0 +1,9 @@
+.local
+.agents
+.claude
+reports
+tests
+scripts
+supabase
+.env*
+README.md

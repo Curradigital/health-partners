@@ -1,0 +1,6 @@
+.reveal { transition: opacity 600ms ease-out, transform 600ms ease-out; }
+.reveal[data-reveal='pending'] { opacity: 0; transform: translateY(24px); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { transition: none; }
+  .reveal[data-reveal='pending'] { opacity: 1; transform: none; }
+}

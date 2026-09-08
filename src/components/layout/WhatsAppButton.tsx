@@ -3,15 +3,16 @@ import { contactInfo } from '@/content/site';
 
 export function WhatsAppButton() {
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 group">
+    <div className="fixed bottom-6 left-6 z-50 flex flex-row-reverse items-center gap-3 group">
       {/* Tooltip */}
-      <span className="opacity-0 translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 bg-white text-slate-900 px-4 py-2 rounded-xl shadow-xl text-sm font-semibold border border-slate-100 pointer-events-none whitespace-nowrap">
+      <span className="opacity-0 -translate-x-4 group-hover:opacity-100 group-focus-within:opacity-100 group-hover:translate-x-0 transition-all duration-300 bg-white text-slate-900 px-4 py-2 rounded-xl shadow-xl text-sm font-semibold border border-slate-100 pointer-events-none whitespace-nowrap">
         Chat with us
       </span>
 
       {/* Button */}
-      <Link
+      <Link prefetch={false}
         href={contactInfo.whatsappUrl}
+        aria-label="Chat with us on WhatsApp"
         target="_blank"
         rel="noopener noreferrer"
         className="flex items-center justify-center w-16 h-16 bg-[#25D366] text-white rounded-full shadow-2xl shadow-[#25D366]/40 hover:scale-110 transition-transform duration-300 cursor-pointer"

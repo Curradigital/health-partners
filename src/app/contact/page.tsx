@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { Phone, Mail, MessageCircle } from "lucide-react";
 
@@ -6,11 +6,11 @@ import { Card, CardContent } from "@/components/ui/card";
 import { contactInfo } from "@/content/site";
 import { ContactForm } from "./ContactForm";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Contact Us",
   description: `Book a workplace visit or ask a question. Call ${contactInfo.phoneDisplay}, email ${contactInfo.email}, or message us on WhatsApp.`,
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 export default function Contact() {
   return (
@@ -50,7 +50,7 @@ export default function Contact() {
               <Card className="border-none bg-muted shadow-sm">
                 <CardContent className="flex items-center gap-4 p-5">
                   <MessageCircle className="h-5 w-5 shrink-0 text-primary" />
-                  <Link
+                  <Link prefetch={false}
                     href={contactInfo.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"

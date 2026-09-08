@@ -1,13 +1,12 @@
-import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/metadata";
 
-import { executiveSummary } from "@/content/values";
 import { AboutContent } from "./AboutContent";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "About Us",
-  description: `${executiveSummary} 100% citizen-owned, Ministry of Health licensed, and a BQA & HRDC accredited training institution.`,
-  alternates: { canonical: "/about" },
-};
+  description: "Meet Health Partners, a citizen-owned Botswana healthcare team delivering licensed mobile clinics, occupational health and workplace training.",
+  path: "/about",
+});
 
 export default function AboutUs() {
   return <AboutContent />;

@@ -2,13 +2,13 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { CheckCircle2, ShieldCheck, Stethoscope, HeartPulse, BriefcaseMedical, GraduationCap } from "lucide-react";
+import { CheckCircle2, ShieldCheck, Stethoscope, HeartPulse, BriefcaseMedical, GraduationCap, FlaskConical } from "lucide-react";
 
 import { serviceCategories, type ServiceCategory } from "@/content/services";
 import { cn } from "@/lib/utils";
 import { fadeInUp, fadeInUpTransition, viewportOnce } from "@/lib/motion";
 
-const icons = [ShieldCheck, Stethoscope, HeartPulse, BriefcaseMedical, GraduationCap];
+const icons = [ShieldCheck, Stethoscope, HeartPulse, BriefcaseMedical, GraduationCap, FlaskConical];
 
 export function ServicesShowcase() {
   const reduceMotion = useReducedMotion();
@@ -16,11 +16,14 @@ export function ServicesShowcase() {
   return (
     <section className="flex w-full flex-col items-center bg-background py-24">
       <div className="container mx-auto max-w-6xl px-4">
-        <div className="mb-16 text-center">
-          <span className="mb-4 inline-block text-sm font-semibold uppercase tracking-widest text-primary">
-            Our Core Services
-          </span>
-          <h2 className="text-3xl font-bold text-foreground lg:text-4xl">Comprehensive, on-site care</h2>
+        <div className="mx-auto mb-16 max-w-3xl text-center">
+          <p className="font-script text-2xl text-accent-blue">What We Provide</p>
+          <h1 className="mt-2 text-3xl font-bold leading-tight text-foreground lg:text-4xl">
+            Care for healthier, safer workplaces
+          </h1>
+          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+            Occupational health, primary care and wellness services delivered on-site, wherever your workforce is.
+          </p>
         </div>
 
         <div className="flex flex-col gap-20 lg:gap-28">
@@ -74,14 +77,14 @@ function ShowcaseRow({
 
         <div className={cn(isEven ? "lg:order-2" : "lg:order-1")}>
           <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-secondary">
-            <Icon className="h-7 w-7 text-primary" />
+            <Icon className="h-7 w-7 text-primary-readable" />
           </div>
           <h3 className="mb-3 text-2xl font-bold text-foreground">{category.title}</h3>
           <p className="mb-6 text-muted-foreground">{category.description}</p>
           <ul className="grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
             {category.items.map((item) => (
               <li key={item} className="flex items-start gap-2.5">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary-readable" />
                 <span className="text-foreground/90">{item}</span>
               </li>
             ))}

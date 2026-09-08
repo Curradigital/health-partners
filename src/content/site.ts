@@ -15,6 +15,8 @@ export const contactInfo = {
   website: "www.healthpartners.co.bw",
   whatsappNumber: "26771777711",
   whatsappUrl: "https://wa.me/26771777711",
+  addressShort: "Gaborone, Botswana",
+  businessHours: "Mon to Fri, 08:00 to 17:00",
 } as const;
 
 export type NavLink = {
@@ -25,7 +27,6 @@ export type NavLink = {
 export const primaryNav: NavLink[] = [
   { label: "About Us", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Knowledge Hub", href: "/knowledge-hub" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -33,13 +34,13 @@ export const footerServiceLinks: NavLink[] = [
   { label: "Occupational Health & Safety", href: "/services#ohs" },
   { label: "On-Site Clinical Services & Primary Care", href: "/services#primary-care" },
   { label: "Public Health & Preventative Wellness", href: "/services#public-health" },
-  { label: "Workplace Wellness Programs", href: "/services#wellness" },
+  { label: "Workplace Wellness & Health Promotion", href: "/services#wellness" },
   { label: "Health Education Programs", href: "/services#education" },
+  { label: "Drug & Alcohol Testing Programme", href: "/services#drug-alcohol" },
 ];
 
 export const footerCompanyLinks: NavLink[] = [
   { label: "About Us", href: "/about" },
-  { label: "Knowledge Hub", href: "/knowledge-hub" },
   { label: "Contact", href: "/contact" },
 ];
 

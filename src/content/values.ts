@@ -35,6 +35,27 @@ export const whyPartnerItems: WhyPartnerItem[] = [
 export const executiveSummary =
   "Licensed mobile clinics, occupational health screenings and primary care for businesses across Botswana.";
 
+// Home-page "About Us" section
+export const aboutHome = {
+  eyebrow: "About Us",
+  heading: "Health Partners Mobile Medical Services",
+  intro:
+    "We bring licensed clinical care directly to your business premises, saving your company time, reducing disruptions and keeping you fully compliant with Botswana's workplace health standards.",
+  offerHeading: "What We Offer On-Site:",
+  offerItems: [
+    "Customized workplace health screening & medical examinations",
+    "Occupational risk assessments",
+    "Fitness-to-work medical examinations",
+    "Routine monitoring of BP, diabetes and other NCDs",
+    "Vaccinations & immunizations",
+    "Minor ailment consultation & treatment",
+  ],
+  closing:
+    "Our fully equipped mobile clinics are designed to deliver a seamless, professional experience, just like a walk-in clinic, but at your location.",
+  badgeValue: "100%",
+  badgeLabel: "Citizen-owned",
+};
+
 export const teamSummary =
   "Our team consists of experienced healthcare professionals and public health specialists with extensive knowledge of Botswana's healthcare system. HealthPartners is also accredited by BQA and HRDC as a health training institution, allowing us to deliver customized workplace health and safety programs.";
 
