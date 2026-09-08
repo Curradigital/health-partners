@@ -37,7 +37,7 @@ export function Hero() {
             <Button
               size="lg"
               nativeButton={false}
-              className="h-14 w-full cursor-pointer border-none px-8 text-base font-semibold shadow-lg sm:w-auto"
+              className="h-14 w-full cursor-pointer border-none bg-primary px-8 text-base font-semibold text-white shadow-lg hover:bg-primary/90 sm:w-auto"
               render={<Link prefetch={false} href="/appointment" />}
             >
               Book a Visit

@@ -36,7 +36,7 @@ export function WhyPartner() {
                 <IconBadge key={item.slug} index={index} />
               ))}
             </div>
-            <div className="rounded-3xl bg-accent-blue px-10 pb-14 pt-16 text-left text-accent-blue-foreground">
+            <div className="rounded-3xl bg-primary px-10 pb-14 pt-16 text-left text-accent-blue-foreground">
               <div className="grid grid-cols-4 gap-x-8">
                 {whyPartnerItems.map((item) => (
                   <div key={item.slug}>
@@ -51,7 +51,7 @@ export function WhyPartner() {
           </div>
 
           {/* Mobile/tablet: icon + title + description stacked together, fully inside the box */}
-          <div className="rounded-[2rem] bg-accent-blue px-8 py-14 text-center text-accent-blue-foreground lg:hidden">
+          <div className="rounded-[2rem] bg-primary px-8 py-14 text-center text-accent-blue-foreground lg:hidden">
             <div className="grid grid-cols-1 gap-y-10 sm:grid-cols-2 sm:gap-x-8">
               {whyPartnerItems.map((item, index) => (
                 <div key={item.slug} className="flex flex-col items-center text-center">
