@@ -29,7 +29,7 @@ export function Header() {
       )}
     >
       {/* Top contact bar */}
-      <div className="hidden bg-primary text-foreground md:block">
+      <div className="hidden bg-primary text-white md:block">
         <div className="mx-auto flex h-11 max-w-7xl items-center gap-8 px-6 text-[13px] font-medium">
           <a href={`mailto:${contactInfo.email}`} className="flex items-center gap-2.5 transition-opacity hover:opacity-80">
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/25">
