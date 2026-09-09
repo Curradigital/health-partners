@@ -20,7 +20,7 @@ export function CtaBand() {
             size="lg"
             variant="default"
             nativeButton={false}
-            className="h-14 w-full cursor-pointer px-8 text-lg font-semibold sm:w-auto"
+            className="h-14 w-full cursor-pointer bg-accent px-8 text-lg font-semibold text-white hover:bg-accent/90 sm:w-auto"
             render={<Link prefetch={false} href="/contact" />}
           >
             Partner With Us
