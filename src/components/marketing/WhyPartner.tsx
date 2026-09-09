@@ -8,7 +8,7 @@ const icons = [HandHeart, MapPinned, ClipboardCheck, Workflow];
 function IconBadge({ index }: { index: number }) {
   const Icon = icons[index % icons.length];
   return (
-    <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-white shadow-md">
+    <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-border">
       <Icon className="h-8 w-8 text-primary" />
     </div>
   );
@@ -17,7 +17,7 @@ function IconBadge({ index }: { index: number }) {
 export function WhyPartner() {
 
   return (
-    <section className="flex w-full flex-col items-center bg-background py-20 lg:py-24">
+    <section className="flex w-full flex-col items-center bg-card py-20 lg:py-24">
       <div className="container max-w-7xl px-5 sm:px-8">
         <Reveal
         >
@@ -36,12 +36,12 @@ export function WhyPartner() {
                 <IconBadge key={item.slug} index={index} />
               ))}
             </div>
-            <div className="rounded-3xl bg-primary px-10 pb-14 pt-16 text-left text-accent-blue-foreground">
+            <div className="rounded-3xl bg-secondary px-10 pb-14 pt-16 text-left text-foreground">
               <div className="grid grid-cols-4 gap-x-8">
                 {whyPartnerItems.map((item) => (
                   <div key={item.slug}>
                     <h3 className="mb-3 text-lg font-semibold leading-snug">{item.title}</h3>
-                    <p className="text-base leading-relaxed text-accent-blue-foreground/80">
+                    <p className="text-base leading-relaxed text-muted-foreground">
                       {item.description}
                     </p>
                   </div>
@@ -51,7 +51,7 @@ export function WhyPartner() {
           </div>
 
           {/* Mobile/tablet: icon + title + description stacked together, fully inside the box */}
-          <div className="rounded-[2rem] bg-primary px-8 py-14 text-center text-accent-blue-foreground lg:hidden">
+          <div className="rounded-[2rem] bg-secondary px-8 py-14 text-center text-foreground lg:hidden">
             <div className="grid grid-cols-1 gap-y-10 sm:grid-cols-2 sm:gap-x-8">
               {whyPartnerItems.map((item, index) => (
                 <div key={item.slug} className="flex flex-col items-center text-center">
@@ -59,7 +59,7 @@ export function WhyPartner() {
                     <IconBadge index={index} />
                   </div>
                   <h3 className="mb-2 text-lg font-semibold">{item.title}</h3>
-                  <p className="mx-auto max-w-sm text-base leading-relaxed text-accent-blue-foreground/80">
+                  <p className="mx-auto max-w-sm text-base leading-relaxed text-muted-foreground">
                     {item.description}
                   </p>
                 </div>

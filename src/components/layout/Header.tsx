@@ -29,22 +29,22 @@ export function Header() {
       )}
     >
       {/* Top contact bar */}
-      <div className="hidden bg-primary-readable text-primary-foreground md:block">
+      <div className="hidden bg-primary text-foreground md:block">
         <div className="mx-auto flex h-11 max-w-7xl items-center gap-8 px-6 text-[13px] font-medium">
           <a href={`mailto:${contactInfo.email}`} className="flex items-center gap-2.5 transition-opacity hover:opacity-80">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/15">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/25">
               <Mail className="h-3.5 w-3.5" />
             </span>
             {contactInfo.email}
           </a>
           <span className="flex items-center gap-2.5">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/15">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/25">
               <MapPin className="h-3.5 w-3.5" />
             </span>
             {contactInfo.addressShort}
           </span>
           <span className="flex items-center gap-2.5">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/15">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/25">
               <Clock className="h-3.5 w-3.5" />
             </span>
             {contactInfo.businessHours}

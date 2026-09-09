@@ -85,7 +85,7 @@ export function AboutHome({
                 <div className="mt-8 flex flex-col gap-4 sm:flex-row">
                   <Button
                     nativeButton={false}
-                    className="h-12 w-full cursor-pointer bg-primary px-7 text-sm font-semibold text-white hover:bg-primary/90 sm:w-auto"
+                    className="h-12 w-full cursor-pointer bg-primary-readable px-7 text-sm font-semibold text-white hover:bg-accent-blue/90 sm:w-auto"
                     render={<Link prefetch={false} href="/appointment" />}
                   >
                     Book a Visit
@@ -94,7 +94,7 @@ export function AboutHome({
                   <Button
                     variant="outline"
                     nativeButton={false}
-                    className="h-12 w-full cursor-pointer border-primary px-7 text-sm font-semibold text-primary-readable hover:bg-primary hover:text-primary-foreground sm:w-auto"
+                    className="h-12 w-full cursor-pointer border-border px-7 text-sm font-semibold text-primary-readable hover:bg-primary-readable hover:text-white sm:w-auto"
                     render={<Link prefetch={false} href="/about" />}
                   >
                     About Health Partners

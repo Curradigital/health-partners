@@ -123,7 +123,7 @@ export function IndustriesServed() {
                   className={cn(
                     "flex h-full flex-col overflow-hidden rounded-2xl border transition-[transform,background-color] duration-300 motion-reduce:transition-none",
                     isActive
-                      ? "border-primary-readable bg-primary-readable text-primary-foreground shadow-xl shadow-primary/25"
+                      ? "border-primary/30 bg-secondary text-foreground shadow-sm"
                       : "border-border bg-card hover:border-primary/40",
                   )}
                 >
@@ -139,28 +139,22 @@ export function IndustriesServed() {
                     <div className="flex items-start justify-between gap-3">
                       <h3 className="text-lg font-bold leading-snug">{industry.name}</h3>
                       <ArrowUpRight
-                        className={cn("mt-0.5 h-5 w-5 shrink-0", isActive ? "text-primary-foreground" : "text-primary-readable")}
+                        className="mt-0.5 h-5 w-5 shrink-0 text-primary-readable"
                       />
                     </div>
 
                     <span
-                      className={cn("mt-3 block h-px w-10", isActive ? "bg-primary-foreground/40" : "bg-primary")}
+                      className={cn("mt-3 block h-px w-10", isActive ? "bg-primary/40" : "bg-primary")}
                     />
 
                     <p
-                      className={cn(
-                        "mt-4 flex-1 text-sm leading-relaxed",
-                        isActive ? "text-primary-foreground" : "text-muted-foreground",
-                      )}
+                      className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground"
                     >
                       {industry.hook}
                     </p>
 
                     <span
-                      className={cn(
-                        "mt-6 inline-flex items-center gap-1.5 text-sm font-semibold",
-                        isActive ? "text-primary-foreground" : "text-primary-readable",
-                      )}
+                      className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-readable"
                     >
                       Explore this sector
                       <ChevronRight className="h-4 w-4" />

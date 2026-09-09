@@ -40,7 +40,7 @@ export function ServicesGrid() {
             return (
               <Reveal
                 key={category.slug}
-                className="flex flex-col overflow-hidden rounded-xl border border-primary/25 bg-card shadow-sm transition-shadow hover:shadow-lg"
+                className="flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-200 hover:border-primary/40 hover:shadow-lg hover:shadow-accent/5"
               >
                 <div className="relative h-44 w-full">
                   <Image
@@ -56,7 +56,7 @@ export function ServicesGrid() {
                   <span className="absolute -top-8 flex h-16 w-16 items-center justify-center rounded-full border border-primary/15 bg-card shadow-md">
                     <Icon className="h-7 w-7 text-primary-readable" />
                   </span>
-                  <h3 className="text-lg font-bold leading-snug text-primary-readable">{category.shortTitle}</h3>
+                  <h3 className="text-lg font-bold leading-snug text-foreground">{category.shortTitle}</h3>
                   <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-muted-foreground">
                     {category.items.slice(0, 3).join(", ")}
                   </p>
@@ -76,7 +76,7 @@ export function ServicesGrid() {
           <Button
             variant="outline"
             nativeButton={false}
-            className="h-12 cursor-pointer border-primary px-8 text-sm font-semibold text-primary-readable hover:bg-primary hover:text-primary-foreground"
+            className="h-12 cursor-pointer border-border px-8 text-sm font-semibold text-primary-readable hover:bg-primary-readable hover:text-white"
             render={<Link prefetch={false} href="/services" />}
           >
             View all services

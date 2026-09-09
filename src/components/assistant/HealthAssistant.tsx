@@ -81,7 +81,8 @@ export function HealthAssistant({ initiallyOpen = false }: { initiallyOpen?: boo
     // An unanswered message is replaced on a new submission, or reused on retry.
     const completed = messages.at(-1)?.role === 'user' ? messages.slice(0, -1) : messages;
     const history = completed.slice(-12);
-    if (!retry) { restoreComposerFocus.current = true; setMessages([...completed, { role: 'user', text: question }]); setDraft(''); }
+    const base = [...completed, { role: 'user', text: question } as Message];
+    if (!retry) { restoreComposerFocus.current = true; setMessages(base); setDraft(''); }
     setBusy(true); setError('');
     try {
       const response = await fetch('/api/knowledge-hub', {
@@ -89,10 +90,41 @@ export function HealthAssistant({ initiallyOpen = false }: { initiallyOpen?: boo
         body: JSON.stringify({ question, history }),
         signal: AbortSignal.any([controller.signal, AbortSignal.timeout(55000)]),
       });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Unable to answer right now. Please try again.');
-      if (typeof data.answer !== 'string' || !data.answer.trim()) throw new Error('No answer was returned. Please try again.');
-      if (pending.current === controller) setMessages([...completed, { role: 'user', text: question }, { role: 'assistant', text: data.answer }]);
+      // Errors raised before the answer starts are sent as JSON with a status code.
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
+        throw new Error(data.error || 'Unable to answer right now. Please try again.');
+      }
+      if (!response.body) throw new Error('No answer was returned. Please try again.');
+      // The answer arrives as newline-delimited JSON events: {t}, {done}, {error}.
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+      let answer = '';
+      let streamError = '';
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split('\n');
+        buffer = lines.pop() ?? '';
+        for (const line of lines) {
+          if (!line.trim()) continue;
+          let event: { t?: string; done?: boolean; error?: string };
+          try { event = JSON.parse(line); } catch { continue; }
+          if (typeof event.t === 'string') {
+            answer += event.t;
+            if (pending.current === controller) setMessages([...base, { role: 'assistant', text: answer }]);
+          } else if (event.error) {
+            streamError = event.error;
+          }
+        }
+      }
+      if (pending.current === controller) {
+        if (!answer.trim()) throw new Error(streamError || 'No answer was returned. Please try again.');
+        setMessages([...base, { role: 'assistant', text: answer }]);
+        if (streamError) setError(streamError);
+      }
     } catch (cause) {
       if (pending.current === controller && !controller.signal.aborted) {
         setError(cause instanceof Error && !['TimeoutError', 'TypeError'].includes(cause.name) ? cause.message : 'Could not connect to the assistant. Please try again.');
@@ -158,7 +190,7 @@ export function HealthAssistant({ initiallyOpen = false }: { initiallyOpen?: boo
             {message.text.split(/\n\s*\n/).map((paragraph, paragraphIndex) => <p key={paragraphIndex}>{paragraph}</p>)}
           </div>)}
         </div>}
-        {busy && <p role="status" className={styles.status}>Preparing your answer<span className={styles.dots}>...</span></p>}
+        {busy && !(messages.at(-1)?.role === 'assistant' && messages.at(-1)?.text) && <p role="status" className={styles.status}>Preparing your answer<span className={styles.dots}>...</span></p>}
         {error && <div className={styles.error}><p role="alert">{error}</p><button type="button" onClick={() => void send(messages.at(-1)?.text || '', true)}>Try again</button></div>}
       </div>
       <footer className={styles.panelFooter}>

@@ -18,8 +18,8 @@ export function Hero() {
       />
 
       {/* Brand wash + depth vignette so the photo sits behind the text */}
-      <div className="absolute inset-0 bg-primary/55 mix-blend-multiply" />
-      <div className="absolute inset-0 bg-slate-950/35" />
+      <div className="absolute inset-0 bg-primary/20 mix-blend-multiply" />
+      <div className="absolute inset-0 bg-accent/55" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_40%,transparent_20%,rgba(2,6,23,0.55)_100%)]" />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pt-40 pb-20 sm:pt-44">
@@ -37,7 +37,7 @@ export function Hero() {
             <Button
               size="lg"
               nativeButton={false}
-              className="h-14 w-full cursor-pointer border-none bg-primary px-8 text-base font-semibold text-white shadow-lg hover:bg-primary/90 sm:w-auto"
+              className="h-14 w-full cursor-pointer border-none bg-primary-readable px-8 text-base font-semibold text-white shadow-lg hover:bg-accent-blue/90 sm:w-auto"
               render={<Link prefetch={false} href="/appointment" />}
             >
               Book a Visit
@@ -47,7 +47,7 @@ export function Hero() {
               size="lg"
               variant="outline"
               nativeButton={false}
-              className="h-14 w-full cursor-pointer border-white bg-white/5 px-8 text-base font-semibold text-white shadow-lg backdrop-blur-sm hover:bg-white hover:text-primary sm:w-auto"
+              className="h-14 w-full cursor-pointer border-white bg-white/5 px-8 text-base font-semibold text-white shadow-lg backdrop-blur-sm hover:bg-white hover:text-foreground sm:w-auto"
               render={<Link prefetch={false} href="/services" />}
             >
               Our Services
