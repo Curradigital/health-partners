@@ -64,7 +64,7 @@ function ShowcaseRow({
         transition={fadeInUpTransition(reduceMotion)}
       >
         <div className={cn(isEven ? "lg:order-1" : "lg:order-2")}>
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl">
+          <div className={cn("relative w-full overflow-hidden rounded-3xl", category.imagePortrait ? "mx-auto aspect-[3/4] max-w-md" : "aspect-[4/3]")}>
             <Image
               src={category.image}
               alt={category.imageAlt}

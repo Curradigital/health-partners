@@ -18,7 +18,7 @@ export default function Home() {
   return (
     <div className="flex w-full flex-col items-center">
       <Hero />
-      <AboutHome singleImage />
+      <AboutHome singleImage hideBadge />
       <ServicesGrid />
       <WhyPartner />
       <IndustriesServed />

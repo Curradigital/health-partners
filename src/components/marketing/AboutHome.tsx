@@ -11,12 +11,16 @@ export function AboutHome({
   showButtons = true,
   singleImage = false,
   hideBadge = false,
+  imageSrc = "/photos/clinical-screening.webp",
+  imageAlt = "A clinician checking a worker's oxygen saturation with a fingertip pulse oximeter",
 }: {
   showButtons?: boolean;
   /** Drop the overlapping second photo and show the primary image full-width. */
   singleImage?: boolean;
   /** Hide the "100% Citizen-owned" stat badge. */
   hideBadge?: boolean;
+  imageSrc?: string;
+  imageAlt?: string;
 }) {
 
   return (
@@ -37,13 +41,13 @@ export function AboutHome({
             <div className="relative mx-auto w-full max-w-md lg:mx-0">
               <div
                 className={cn(
-                  "relative aspect-[4/3] overflow-hidden rounded-2xl shadow-lg",
+                  "relative aspect-[3/4] overflow-hidden rounded-2xl shadow-lg",
                   singleImage ? "w-full" : "w-[82%]",
                 )}
               >
                 <Image
-                  src="/services/primary-care.webp"
-                  alt="A Health Partners mobile clinic set up outside a client's premises"
+                  src={imageSrc}
+                  alt={imageAlt}
                   fill
                   sizes="(max-width: 1024px) 90vw, 40vw"
                   className="object-cover"
@@ -52,8 +56,8 @@ export function AboutHome({
               {!singleImage && (
                 <div className="absolute bottom-0 right-0 aspect-[3/4] w-[52%] overflow-hidden rounded-2xl border-4 border-card shadow-xl">
                   <Image
-                    src="/services/ohs.webp"
-                    alt="A worker undergoing an on-site occupational health assessment"
+                    src="/photos/hearing-screening.webp"
+                    alt="A clinician conducting a worker's hearing test with headphones and an audiometer"
                     fill
                     sizes="(max-width: 1024px) 50vw, 22vw"
                     className="object-cover"

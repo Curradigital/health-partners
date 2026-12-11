@@ -55,24 +55,7 @@ export function AboutContent() {
       {/* Who We Are */}
       <section className="flex w-full flex-col items-center bg-background py-20 lg:py-24">
         <div className="container mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-16">
-            <motion.div
-              className="relative mx-auto aspect-[4/3] w-full max-w-md overflow-hidden rounded-2xl shadow-lg lg:mx-0"
-              initial="hidden"
-              whileInView="visible"
-              viewport={viewportOnce}
-              variants={fadeInUp(reduceMotion)}
-              transition={fadeInUpTransition(reduceMotion)}
-            >
-              <Image
-                src="/who-we-are.webp"
-                alt="A Health Partners clinician updating patient records at a workplace clinic"
-                fill
-                sizes="(max-width: 1024px) 90vw, 45vw"
-                className="object-cover"
-              />
-            </motion.div>
-
+          <div className="mx-auto max-w-3xl">
             <motion.div
               initial="hidden"
               whileInView="visible"
@@ -178,7 +161,7 @@ export function AboutContent() {
       </section>
 
       {/* Health Partners Mobile Medical Services */}
-      <AboutHome showButtons={false} singleImage hideBadge />
+      <AboutHome showButtons={false} singleImage hideBadge imageSrc="/photos/workplace-testing.webp" imageAlt="A clinician assisting a worker with a mouthpiece test during a workplace health screening" />
 
       {/* Why Choose Mobile Health */}
       <section className="flex w-full flex-col items-center bg-card py-20 lg:py-24">
@@ -207,7 +190,7 @@ export function AboutContent() {
             </motion.div>
 
             <motion.div
-              className="relative mx-auto aspect-[4/3] w-full max-w-md overflow-hidden rounded-2xl shadow-lg lg:mx-0 lg:ml-auto"
+              className="relative mx-auto aspect-[3/4] w-full max-w-md overflow-hidden rounded-2xl shadow-lg lg:mx-0 lg:ml-auto"
               initial="hidden"
               whileInView="visible"
               viewport={viewportOnce}
@@ -215,8 +198,8 @@ export function AboutContent() {
               transition={fadeInUpTransition(reduceMotion, 0.12)}
             >
               <Image
-                src="/why-choose-us.webp"
-                alt="Two business partners shaking hands outside an office building"
+                src="/photos/hearing-screening.webp"
+                alt="A clinician conducting an occupational hearing test for a worker"
                 fill
                 sizes="(max-width: 1024px) 90vw, 45vw"
                 className="object-cover"

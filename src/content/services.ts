@@ -6,6 +6,8 @@ export type ServiceCategory = {
   items: string[];
   image: string;
   imageAlt: string;
+  imagePortrait?: boolean;
+  imagePosition?: string;
 };
 
 // Sourced from "Health Partners Profile Updated.pdf" and the "Health Partners & MPR Group
@@ -27,8 +29,10 @@ export const serviceCategories: ServiceCategory[] = [
       "Occupational risk assessments",
       "Hazard identification and prevention",
     ],
-    image: "/services/ohs.webp",
-    imageAlt: "A clinician completing medical examination paperwork with body-scan diagnostics on screen",
+    image: "/photos/hearing-screening.webp",
+    imageAlt: "A clinician conducting a worker's hearing test using an audiometer and headphones",
+    imagePortrait: true,
+    imagePosition: "center 25%",
   },
   {
     slug: "primary-care",
@@ -44,8 +48,10 @@ export const serviceCategories: ServiceCategory[] = [
       "Wound dressing and routine health monitoring",
       "Monitoring of non-communicable diseases (BP, diabetes and others)",
     ],
-    image: "/services/primary-care.webp",
-    imageAlt: "A nurse checking a worker's blood pressure in an on-site clinic while a doctor consults with another employee",
+    image: "/photos/clinical-screening.webp",
+    imageAlt: "A clinician checking a worker's oxygen saturation with a fingertip pulse oximeter",
+    imagePortrait: true,
+    imagePosition: "center 25%",
   },
   {
     slug: "public-health",
@@ -112,7 +118,9 @@ export const serviceCategories: ServiceCategory[] = [
       "Return-to-work and follow-up testing",
       "Result management and referral for support",
     ],
-    image: "/services/ohs.webp",
-    imageAlt: "A clinician preparing a sample collection kit for workplace testing",
+    image: "/photos/workplace-testing.webp",
+    imageAlt: "A clinician assisting a worker with a mouthpiece test during a workplace health screening",
+    imagePortrait: true,
+    imagePosition: "center 40%",
   },
 ];
